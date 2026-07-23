@@ -1,0 +1,46 @@
+{% extends "scheduler/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+
+<section class="board-title-block">
+    <span class="board-title-block__eyebrow">{{ subtitle }}</span>
+    <h1 class="board-title-block__title">{{ title }}</h1>
+</section>
+
+<section class="panel panel--board">
+    <div class="grid-table-wrap">
+        <table class="grid-table">
+            <thead>
+                <tr>
+                    <th class="grid-table__corner">Period</th>
+                    {% for day in days %}<th>{{ day }}</th>{% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in grid_rows %}
+                <tr>
+                    <td class="grid-table__period">
+                        <span class="grid-table__pnum">P{{ row.period }}</span>
+                        {% if row.start %}<span class="grid-table__ptime">{{ row.start|time:"H:i" }}</span>{% endif %}
+                    </td>
+                    {% for entry in row.cells %}
+                        {% if entry %}
+                        <td class="flap-cell">
+                            <span class="flap-cell__code">{{ entry.subject.code }}</span>
+                            <span class="flap-cell__sub">{{ entry.teacher.name }}</span>
+                            <span class="flap-cell__room">{{ entry.classroom.name }}</span>
+                        </td>
+                        {% else %}
+                        <td class="flap-cell flap-cell--empty">&mdash;</td>
+                        {% endif %}
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<a href="{% url 'dashboard' %}" class="back-link">&larr; Back to dashboard</a>
+
+{% endblock %}

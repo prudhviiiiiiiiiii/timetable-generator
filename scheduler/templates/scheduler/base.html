@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Timetable{% endblock %} · Scheduler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="board-header">
+    <div class="board-header__inner">
+        <a href="{% url 'dashboard' %}" class="brand">
+            <span class="brand__mark">TT</span>
+            <span class="brand__text">SCHEDULE&nbsp;BOARD</span>
+        </a>
+        <nav class="board-nav">
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+                <a href="{% url 'manage_teachers' %}">Teachers</a>
+                <a href="{% url 'manage_subjects' %}">Subjects</a>
+                <a href="{% url 'manage_classrooms' %}">Rooms</a>
+                <a href="{% url 'manage_classgroups' %}">Sections</a>
+                <a href="{% url 'manage_timeslots' %}">Slots</a>
+                <span class="board-nav__user">{{ user.username }}</span>
+                <a href="{% url 'logout' %}">Sign out</a>
+            {% else %}
+                <a href="{% url 'login' %}">Sign in</a>
+                <a href="{% url 'signup' %}">Sign up</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+{% if messages %}
+<div class="flash-stack">
+    {% for message in messages %}
+        <div class="flash flash--{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<main class="board-main">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="board-footer">
+    <span>Automated Timetable Generator</span>
+    <span class="board-footer__dot">&middot;</span>
+    <span>Rule-based scheduling engine</span>
+</footer>
+</body>
+</html>

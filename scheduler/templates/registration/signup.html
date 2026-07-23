@@ -1,0 +1,37 @@
+{% extends "scheduler/base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+
+<section class="panel login-panel">
+    <span class="board-title-block__eyebrow">Get started</span>
+    <h1 class="board-title-block__title" style="margin-bottom:8px;">Create your account</h1>
+    <p class="panel__meta" style="margin-bottom:20px;">Your own private workspace — add your teachers, subjects, rooms and sections, then generate your timetable.</p>
+
+    {% if form.errors %}
+        <div class="flash flash--warning" style="margin-bottom:16px; white-space: pre-line;">{{ form.errors.as_text }}</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-row">
+            <label for="{{ form.username.id_for_label }}">Username</label>
+            {{ form.username }}
+        </div>
+        <div class="form-row">
+            <label for="{{ form.email.id_for_label }}">Email (optional)</label>
+            {{ form.email }}
+        </div>
+        <div class="form-row">
+            <label for="{{ form.password1.id_for_label }}">Password</label>
+            {{ form.password1 }}
+        </div>
+        <div class="form-row">
+            <label for="{{ form.password2.id_for_label }}">Confirm password</label>
+            {{ form.password2 }}
+        </div>
+        <button type="submit" class="flap-button" style="margin-top:8px;">Create account</button>
+    </form>
+    <p class="panel__meta" style="margin-top:16px;">Already have an account? <a href="{% url 'login' %}" style="color: var(--amber); text-decoration: underline;">Sign in</a></p>
+</section>
+
+{% endblock %}

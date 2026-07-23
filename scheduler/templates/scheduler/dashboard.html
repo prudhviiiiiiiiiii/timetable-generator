@@ -1,0 +1,65 @@
+{% extends "scheduler/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<section class="hero">
+    <div class="hero__eyebrow">DEP&nbsp;&nbsp;ARR&nbsp;&nbsp;GATE&nbsp;&nbsp;SECTION&nbsp;&nbsp;STATUS</div>
+    <h1 class="hero__title">Every class,<br>on the board.</h1>
+    <p class="hero__sub">Feed in teachers, subjects, rooms and slots — the engine assigns every period with zero clashes, the way a station board assigns every train a platform.</p>
+    <form method="post" action="{% url 'generate_timetable' %}">
+        {% csrf_token %}
+        <button type="submit" class="flap-button">Generate Timetable</button>
+    </form>
+</section>
+
+<section class="stat-strip">
+    <div class="stat-tile">
+        <span class="stat-tile__value">{{ class_group_count }}</span>
+        <span class="stat-tile__label">Sections</span>
+    </div>
+    <div class="stat-tile">
+        <span class="stat-tile__value">{{ teacher_count }}</span>
+        <span class="stat-tile__label">Teachers</span>
+    </div>
+    <div class="stat-tile">
+        <span class="stat-tile__value">{{ subject_count }}</span>
+        <span class="stat-tile__label">Subjects</span>
+    </div>
+    <div class="stat-tile">
+        <span class="stat-tile__value">{{ room_count }}</span>
+        <span class="stat-tile__label">Rooms</span>
+    </div>
+    <div class="stat-tile stat-tile--accent">
+        <span class="stat-tile__value">{{ entry_count }}</span>
+        <span class="stat-tile__label">Periods Placed</span>
+    </div>
+</section>
+
+{% if last_run %}
+<section class="panel">
+    <h2 class="panel__title">Last generation run</h2>
+    <p class="panel__meta">{{ last_run.created_at|date:"D, d M Y — H:i" }} &middot;
+        <span class="{% if last_run.success %}status-ok{% else %}status-warn{% endif %}">
+            {% if last_run.success %}All periods placed{% else %}{{ last_run.unplaced_count }} unplaced{% endif %}
+        </span>
+    </p>
+    <pre class="panel__log">{{ last_run.message }}</pre>
+</section>
+{% endif %}
+
+<section class="panel">
+    <h2 class="panel__title">Section boards</h2>
+    <div class="board-list">
+        {% for cg in class_groups %}
+        <a href="{% url 'class_timetable' cg.id %}" class="board-list__row">
+            <span class="board-list__code">{{ cg.name }}</span>
+            <span class="board-list__meta">{{ cg.strength }} students · {{ cg.subjects.count }} subjects</span>
+            <span class="board-list__go">VIEW &rarr;</span>
+        </a>
+        {% empty %}
+        <p class="empty-note">No sections yet. Add one under <a href="{% url 'manage_classgroups' %}">Sections</a> to get started.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

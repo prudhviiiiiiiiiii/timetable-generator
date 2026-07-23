@@ -1,0 +1,29 @@
+{% extends "scheduler/base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+
+<section class="panel login-panel">
+    <span class="board-title-block__eyebrow">Access</span>
+    <h1 class="board-title-block__title" style="margin-bottom:24px;">Sign in</h1>
+
+    {% if form.errors %}
+        <p class="flash flash--warning" style="margin-bottom:16px;">Incorrect username or password.</p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-row">
+            <label for="{{ form.username.id_for_label }}">Username</label>
+            {{ form.username }}
+        </div>
+        <div class="form-row">
+            <label for="{{ form.password.id_for_label }}">Password</label>
+            {{ form.password }}
+        </div>
+        <button type="submit" class="flap-button" style="margin-top:8px;">Sign in</button>
+        <input type="hidden" name="next" value="{{ next }}">
+    </form>
+    <p class="panel__meta" style="margin-top:16px;">New here? <a href="{% url 'signup' %}" style="color: var(--amber); text-decoration: underline;">Create an account</a></p>
+</section>
+
+{% endblock %}
